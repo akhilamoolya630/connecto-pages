@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Conneto</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2EB87C;--green-dark:#1f9c66;--green-light:rgba(46,184,124,0.1);--navy:#0D1B2A;--ink:#1a1a2e;--paper:#F8F7F4;--white:#ffffff;--muted:#6b7280;--border:#e5e2da}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:72px;background:rgba(248,247,244,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--navy);text-decoration:none}
+.nav-logo span{color:var(--green)}
+.dashboard-wrap{padding-top:72px;min-height:100vh;display:flex}
+.sidebar{width:260px;background:var(--navy);min-height:calc(100vh - 72px);padding:32px 24px;flex-shrink:0}
+.sidebar-link{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;color:rgba(255,255,255,.5);text-decoration:none;font-size:14px;font-weight:600;margin-bottom:6px;transition:all .2s}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(46,184,124,.15);color:var(--white)}
+.sidebar-link svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+.main-content{flex:1;padding:40px 48px}
+.welcome-banner{background:linear-gradient(135deg,var(--navy),#1a3a5c);border-radius:14px;padding:36px 40px;margin-bottom:32px;position:relative;overflow:hidden}
+.welcome-banner::before{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(46,184,124,.2),transparent);border-radius:50%}
+.welcome-banner h2{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--white);margin-bottom:8px}
+.welcome-banner p{font-size:14px;color:rgba(255,255,255,.5);font-weight:500}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px 28px;transition:box-shadow .3s}
+.stat-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.stat-card h3{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--navy)}
+.stat-card h3 span{color:var(--green)}
+.stat-card p{font-size:13px;color:var(--muted);font-weight:600;margin-top:4px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--navy);margin-bottom:16px}
+.internship-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;transition:border-color .2s,box-shadow .2s}
+.internship-card:hover{border-color:var(--green);box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.int-info h4{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.int-info p{font-size:13px;color:var(--muted);font-weight:500}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-green{background:var(--green-light);color:var(--green-dark)}
+.badge-orange{background:#fff7ed;color:#c2410c}
+.badge-blue{background:#eff6ff;color:#1d4ed8}
+@media(max-width:900px){.sidebar{display:none}.main-content{padding:24px 20px}.stats-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<% const page = 'dashboard'; %>
+<body>
+<nav>
+  <a class="nav-logo" href="/">Conne<span>to</span></a>
+  <div style="display:flex;align-items:center;gap:16px">
+    <span style="font-size:14px;color:var(--muted);font-weight:600">Welcome back, <%= user ? user.name : 'User' %></span>
+    <a href="/signout" style="font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;border:1px solid var(--border);padding:8px 16px;border-radius:6px">Sign Out</a>
+  </div>
+</nav>
+<div class="dashboard-wrap">
+  <aside class="sidebar">
+    <a class="sidebar-link active" href="/dashboard">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Overview
+    </a>
+    <a class="sidebar-link" href="/dashboard/applications">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      My Applications
+    </a>
+    <a class="sidebar-link" href="/dashboard/profile">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      My Profile
+    </a>
+    <a class="sidebar-link" href="/dashboard/offers">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Offers
+    </a>
+    <a class="sidebar-link" href="/dashboard/settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </a>
+  </aside>
+  <main class="main-content">
+    <div class="welcome-banner">
+      <h2>Welcome back, <%= user ? user.name : 'Student' %>!</h2>
+      <p>Here's an overview of your internship activity on Conneto.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3><span><%= stats ? stats.applications : '0' %></span></h3>
+        <p>Applications Sent</p>
+      </div>
+      <div class="stat-card">
+        <h3><span><%= stats ? stats.shortlisted : '0' %></span></h3>
+        <p>Shortlisted</p>
+      </div>
+      <div class="stat-card">
+        <h3><span><%= stats ? stats.offers : '0' %></span></h3>
+        <p>Offers Received</p>
+      </div>
+    </div>
+    <div class="section-title">Recent Applications</div>
+    <% if (applications && applications.length > 0) { %>
+      <% applications.forEach(function(app) { %>
+      <div class="internship-card">
+        <div class="int-info">
+          <h4><%= app.role %></h4>
+          <p><%= app.company %> &middot; <%= app.location %></p>
+        </div>
+        <span class="badge badge-<%= app.statusClass %>"><%= app.status %></span>
+      </div>
+      <% }); %>
+    <% } else { %>
+      <div class="internship-card">
+        <div class="int-info">
+          <h4>No applications yet</h4>
+          <p>Start exploring internships and apply today</p>
+        </div>
+        <a href="/" style="font-size:13px;font-weight:700;color:var(--green);text-decoration:none">Browse &rarr;</a>
+      </div>
+    <% } %>
+  </main>
+</div>
+</body>
+</html>

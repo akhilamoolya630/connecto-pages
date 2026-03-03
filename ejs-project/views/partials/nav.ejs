@@ -1,0 +1,20 @@
+<nav id="mainNav">
+  <a class="nav-logo" data-text="Conneto" href="/"><%= siteName || 'Conne' %><% if (!siteName) { %><span>to</span><% } %></a>
+  <div class="nav-links">
+    <a href="/" class="<%= page === 'home' ? 'active' : '' %>">Home</a>
+    <a href="/about" class="<%= page === 'about' ? 'active' : '' %>">About</a>
+    <a href="/contact" class="<%= page === 'contact' ? 'active' : '' %>">Contact</a>
+    <a href="/signin" class="<%= page === 'signin' ? 'active' : '' %>">Sign In</a>
+    <button class="nav-btn ripple-btn" onclick="location.href='/signup'"><span>Get Started</span></button>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/" class="<%= page === 'home' ? 'active' : '' %>">Home</a>
+  <a href="/about" class="<%= page === 'about' ? 'active' : '' %>">About</a>
+  <a href="/contact" class="<%= page === 'contact' ? 'active' : '' %>">Contact</a>
+  <a href="/signin" class="<%= page === 'signin' ? 'active' : '' %>">Sign In</a>
+  <button class="nav-btn ripple-btn" onclick="location.href='/signup'"><span>Get Started</span></button>
+</div>
